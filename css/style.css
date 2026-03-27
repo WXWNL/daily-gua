@@ -1,0 +1,1658 @@
+/**
+ * 每日一卦 - 样式表
+ * 设计理念：文化质感 + 道韫气韵
+ * 核心：留白中的意境，不是堆砌传统元素
+ */
+
+/* ===== CSS变量定义 ===== */
+:root {
+  /* 墨分五色 */
+  --ink-deep: #1a1a1a;      /* 焦墨：标题、重要文字 */
+  --ink-dark: #3a3a3a;      /* 浓墨：正文 */
+  --ink-mid: #7a7a7a;       /* 淡墨：辅助文字 */
+  --ink-light: #b0a89a;     /* 清墨：装饰线、边框 */
+  
+  /* 背景色 */
+  --bg-paper: #f5f0e8;      /* 留白：主背景（暖色宣纸） */
+  --bg-card: rgba(255, 252, 248, 0.85);
+  
+  /* 点缀色 */
+  --red-seal: #b5544a;      /* 朱砂：印章色、变爻标记 */
+  --bronze: #8b7355;        /* 古铜：铜钱、装饰元素 */
+  --bronze-light: #c4a35a;  /* 铜钱高光 */
+  --gold-foil: #c9a96e;     /* 金箔：少量点缀 */
+  
+  /* 字体 */
+  --font-serif: 'Noto Serif SC', 'SimSun', serif;
+  --font-kai: 'LXGW WenKai', 'KaiTi', serif;
+  
+  /* 动画时长 */
+  --transition-fast: 0.2s;
+  --transition-normal: 0.4s;
+  --transition-slow: 0.8s;
+}
+
+/* ===== 全局重置 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  font-family: var(--font-serif);
+  background-color: var(--bg-paper);
+  color: var(--ink-deep);
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ===== 宣纸纹理背景 ===== */
+.ink-bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  
+  /* 底层：宣纸纹理 */
+  background: 
+    /* 宣纸纤维纹理 */
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 2px,
+      rgba(139, 115, 85, 0.015) 2px,
+      rgba(139, 115, 85, 0.015) 4px
+    ),
+    repeating-linear-gradient(
+      0deg,
+      transparent,
+      transparent 2px,
+      rgba(139, 115, 85, 0.012) 2px,
+      rgba(139, 115, 85, 0.012) 4px
+    ),
+    /* 整体暖色调 */
+    linear-gradient(
+      135deg,
+      var(--bg-paper) 0%,
+      #f8f3eb 50%,
+      #f0ebe3 100%
+    );
+}
+
+/* 水墨山水轮廓 */
+.ink-mountain {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 40%;
+  background: 
+    radial-gradient(ellipse 80% 50% at 20% 100%, rgba(58, 58, 58, 0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 80% 100%, rgba(58, 58, 58, 0.02) 0%, transparent 60%),
+    radial-gradient(ellipse 100% 30% at 50% 100%, rgba(58, 58, 58, 0.025) 0%, transparent 50%);
+  opacity: 0.6;
+}
+
+/* 水墨晕染 */
+.ink-mist {
+  position: absolute;
+  bottom: 10%;
+  left: 0;
+  width: 100%;
+  height: 20%;
+  background: linear-gradient(
+    to top,
+    rgba(176, 168, 154, 0.08) 0%,
+    transparent 100%
+  );
+}
+
+/* ===== 主容器 ===== */
+#app {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* ===== Section基础样式 ===== */
+section {
+  width: 100%;
+  min-height: 100vh;
+  display: none;
+  flex-direction: column;
+  padding: 5vw;
+  animation: fadeIn var(--transition-normal) ease-out;
+}
+
+section.active {
+  display: flex;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ===== 首页 ===== */
+#home {
+  justify-content: center;
+  align-items: center;
+  padding: 10vw 5vw;
+}
+
+.home-content {
+  width: 100%;
+  max-width: 500px;
+  text-align: center;
+}
+
+/* 主标题 */
+.home-header {
+  margin-bottom: 8vh;
+}
+
+.home-title {
+  font-family: var(--font-kai);
+  font-size: clamp(2.5rem, 12vw, 5rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.3em;
+  margin-bottom: 1.5rem;
+  position: relative;
+}
+
+.home-title .title-char {
+  display: inline-block;
+  animation: titleFadeIn 0.6s ease-out backwards;
+}
+
+.home-title .title-char:nth-child(1) { animation-delay: 0.1s; }
+.home-title .title-char:nth-child(2) { animation-delay: 0.2s; }
+.home-title .title-char:nth-child(3) { animation-delay: 0.3s; }
+.home-title .title-char:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes titleFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* 印章 */
+.home-seal {
+  display: inline-block;
+  width: 3rem;
+  height: 3rem;
+  line-height: 3rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bg-paper);
+  background-color: var(--red-seal);
+  border-radius: 4px;
+  margin: 1rem 0;
+  transform: rotate(-5deg);
+  box-shadow: 
+    inset 0 0 0 2px rgba(0, 0, 0, 0.1),
+    2px 2px 4px rgba(0, 0, 0, 0.15);
+  font-family: var(--font-kai);
+  letter-spacing: 0.1em;
+}
+
+/* 副标题 */
+.home-subtitle {
+  font-size: clamp(0.875rem, 3vw, 1.125rem);
+  color: var(--ink-mid);
+  letter-spacing: 0.8em;
+  margin-top: 1.5rem;
+}
+
+/* 首页操作区 */
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+}
+
+/* 卷轴按钮 */
+.btn-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 280px;
+  padding: 1.25rem 2rem;
+  background: linear-gradient(
+    135deg,
+    rgba(245, 240, 232, 0.95) 0%,
+    rgba(248, 243, 235, 0.9) 50%,
+    rgba(240, 235, 227, 0.95) 100%
+  );
+  border: 1px solid var(--ink-light);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-normal) ease;
+  box-shadow: 
+    0 2px 8px rgba(139, 115, 85, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+  overflow: hidden;
+}
+
+.btn-scroll::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    repeating-linear-gradient(
+      90deg,
+      transparent,
+      transparent 1px,
+      rgba(139, 115, 85, 0.03) 1px,
+      rgba(139, 115, 85, 0.03) 2px
+    );
+  pointer-events: none;
+}
+
+.btn-scroll:hover {
+  transform: translateY(-2px);
+  box-shadow: 
+    0 4px 16px rgba(139, 115, 85, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn-scroll:active {
+  transform: translateY(0);
+}
+
+.btn-scroll-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+}
+
+.btn-text-main {
+  font-family: var(--font-kai);
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.5em;
+}
+
+.btn-text-sub {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+}
+
+/* 次级链接 */
+.secondary-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.link-traditional,
+.link-history {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: transparent;
+  border: none;
+  font-family: var(--font-serif);
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  color: var(--ink-mid);
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition: color var(--transition-fast) ease;
+  letter-spacing: 0.1em;
+}
+
+.link-traditional:hover,
+.link-history:hover {
+  color: var(--ink-dark);
+}
+
+.link-icon {
+  font-size: 0.625rem;
+  color: var(--ink-light);
+}
+
+/* 今日已起卦状态 */
+.today-gua-state {
+  text-align: center;
+  padding: 2rem 0;
+}
+
+.today-gua-label {
+  font-size: 0.875rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.3em;
+  margin-bottom: 1rem;
+}
+
+.today-gua-symbol {
+  font-size: clamp(3rem, 15vw, 6rem);
+  color: var(--ink-deep);
+  margin-bottom: 0.5rem;
+}
+
+.today-gua-name {
+  font-family: var(--font-kai);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  margin-bottom: 1rem;
+}
+
+.today-gua-ci {
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  color: var(--ink-dark);
+  margin-bottom: 2rem;
+  line-height: 2;
+}
+
+.today-gua-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  align-items: center;
+}
+
+/* ===== 通用按钮 ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.875rem 2rem;
+  font-family: var(--font-serif);
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  border: 1px solid var(--ink-light);
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+  letter-spacing: 0.1em;
+}
+
+.btn-primary {
+  background-color: var(--ink-deep);
+  color: var(--bg-paper);
+  border-color: var(--ink-deep);
+}
+
+.btn-primary:hover {
+  background-color: var(--ink-dark);
+  border-color: var(--ink-dark);
+}
+
+.btn-secondary {
+  background-color: transparent;
+  color: var(--ink-dark);
+}
+
+.btn-secondary:hover {
+  background-color: rgba(58, 58, 58, 0.05);
+}
+
+.btn-text {
+  background: transparent;
+  border: none;
+  color: var(--ink-mid);
+  padding: 0.5rem 1rem;
+}
+
+.btn-text:hover {
+  color: var(--ink-dark);
+}
+
+/* ===== 页面头部 ===== */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(176, 168, 154, 0.3);
+  margin-bottom: 2rem;
+}
+
+.btn-back {
+  background: transparent;
+  border: none;
+  font-family: var(--font-serif);
+  font-size: 1rem;
+  color: var(--ink-mid);
+  cursor: pointer;
+  padding: 0.25rem 0;
+  transition: color var(--transition-fast) ease;
+}
+
+.btn-back:hover {
+  color: var(--ink-dark);
+}
+
+.page-title {
+  font-family: var(--font-kai);
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.2em;
+}
+
+/* ===== 一键摇卦页 ===== */
+#oneKeyCasting {
+  justify-content: center;
+  align-items: center;
+  padding: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(139, 115, 85, 0.05) 0%,
+    transparent 70%
+  );
+}
+
+.casting-overlay {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.casting-stage {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+  padding: 2rem;
+}
+
+/* 爻位指示器 */
+.yao-indicator {
+  margin-bottom: 3rem;
+}
+
+.yao-dots {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.yao-dots .dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--ink-light);
+  transition: all var(--transition-fast) ease;
+}
+
+.yao-dots .dot.active {
+  background-color: var(--ink-deep);
+  transform: scale(1.3);
+}
+
+.yao-dots .dot.done {
+  background-color: var(--bronze);
+}
+
+.yao-text {
+  font-size: 1rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+}
+
+/* 铜钱舞台 */
+.coins-stage {
+  position: relative;
+  height: 200px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+}
+
+.coin-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1000px;
+}
+
+/* 铜钱基础样式 */
+.coin {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
+  transition: transform 0.1s ease-out;
+}
+
+.coin-1 { transform: translate(-50%, -50%) translateX(-60px) translateY(10px); }
+.coin-2 { transform: translate(-50%, -50%) translateX(0) translateY(-10px); }
+.coin-3 { transform: translate(-50%, -50%) translateX(60px) translateY(10px); }
+
+/* 铜钱正反面 */
+.coin-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+  /* 古铜色渐变 */
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    var(--bronze-light) 0%,
+    var(--bronze) 60%,
+    #705d45 100%
+  );
+  
+  /* 边缘高光 */
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 4px 8px rgba(0, 0, 0, 0.2);
+}
+
+/* 方孔 */
+.coin-hole {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: var(--bg-paper);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+/* 边缘 */
+.coin-rim {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  pointer-events: none;
+}
+
+/* 正面：元字 */
+.coin-char {
+  font-family: var(--font-kai);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.6);
+  text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.2);
+  margin-left: 25px;
+}
+
+.coin-front {
+  transform: rotateY(0deg);
+}
+
+/* 背面：纹理 */
+.coin-back {
+  transform: rotateY(180deg);
+}
+
+.coin-pattern {
+  width: 40px;
+  height: 40px;
+  background: 
+    radial-gradient(circle at center, transparent 30%, rgba(0, 0, 0, 0.05) 31%, transparent 32%),
+    radial-gradient(circle at center, transparent 45%, rgba(0, 0, 0, 0.03) 46%, transparent 47%);
+}
+
+/* 铜钱翻转动画 */
+.coin.flipping {
+  animation: coinFlip 0.6s ease-in-out;
+}
+
+@keyframes coinFlip {
+  0% {
+    transform: translate(-50%, -50%) rotateY(0deg) rotateX(0deg);
+  }
+  50% {
+    transform: translate(-50%, -50%) rotateY(180deg) rotateX(180deg);
+  }
+  100% {
+    transform: translate(-50%, -50%) rotateY(360deg) rotateX(360deg);
+  }
+}
+
+/* 铜钱抛起动画 */
+.coin.tossing {
+  animation: coinToss 0.8s ease-out;
+}
+
+@keyframes coinToss {
+  0% {
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
+  30% {
+    transform: translate(-50%, -50%) translateY(-120px) scale(0.7);
+  }
+  60% {
+    transform: translate(-50%, -50%) translateY(10px) scale(1.05);
+  }
+  80% {
+    transform: translate(-50%, -50%) translateY(-5px) scale(0.98);
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+  }
+}
+
+/* 铜钱落下动画 */
+.coin.falling {
+  animation: coinFall 0.4s ease-out;
+}
+
+@keyframes coinFall {
+  0% {
+    transform: translate(-50%, -50%) translateY(-80px);
+    opacity: 0;
+  }
+  60% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) translateY(0);
+  }
+}
+
+/* 结果展示 */
+.cast-result {
+  position: relative;
+  padding: 1rem 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: all var(--transition-normal) ease;
+}
+
+.cast-result.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.result-sum {
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--ink-deep);
+  margin-bottom: 0.25rem;
+}
+
+.result-name {
+  font-size: 0.875rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+}
+
+.result-name.old-yin,
+.result-name.old-yang {
+  color: var(--red-seal);
+}
+
+/* 进度提示 */
+.casting-hint {
+  font-size: 0.875rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.1em;
+  opacity: 0.7;
+}
+
+/* ===== 逐爻摇卦页 ===== */
+#traditionalCasting {
+  justify-content: flex-start;
+}
+
+.traditional-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+/* 爻位显示区 */
+.yao-display-area {
+  width: 100%;
+  max-width: 300px;
+  margin-bottom: 2rem;
+}
+
+.yao-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.yao-slot {
+  height: 12px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+}
+
+.yao-slot::before {
+  content: '';
+  width: 80%;
+  max-width: 200px;
+  height: 3px;
+  background-color: rgba(176, 168, 154, 0.3);
+}
+
+.yao-slot.yin::before {
+  background: linear-gradient(
+    to right,
+    rgba(176, 168, 154, 0.3) 0%,
+    rgba(176, 168, 154, 0.3) 40%,
+    transparent 40%,
+    transparent 60%,
+    rgba(176, 168, 154, 0.3) 60%,
+    rgba(176, 168, 154, 0.3) 100%
+  );
+}
+
+.yao-slot.filled::before {
+  background-color: var(--ink-deep);
+}
+
+.yao-slot.filled.yin::before {
+  background: linear-gradient(
+    to right,
+    var(--ink-deep) 0%,
+    var(--ink-deep) 40%,
+    transparent 40%,
+    transparent 60%,
+    var(--ink-deep) 60%,
+    var(--ink-deep) 100%
+  );
+}
+
+.yao-slot.change::before {
+  background-color: var(--red-seal);
+}
+
+.yao-slot.change.yin::before {
+  background: linear-gradient(
+    to right,
+    var(--red-seal) 0%,
+    var(--red-seal) 40%,
+    transparent 40%,
+    transparent 60%,
+    var(--red-seal) 60%,
+    var(--red-seal) 100%
+  );
+}
+
+/* 当前爻提示 */
+.current-yao-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.current-yao-label {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  padding: 0.25rem 0.5rem;
+  border: 1px solid var(--ink-light);
+  border-radius: 2px;
+}
+
+.current-yao-name {
+  font-family: var(--font-kai);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink-deep);
+}
+
+/* 逐爻铜钱 */
+.traditional-coins {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.t-coin {
+  width: 70px;
+  height: 70px;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.3s ease;
+}
+
+.t-coin-face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  backface-visibility: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: radial-gradient(
+    ellipse at 30% 30%,
+    var(--bronze-light) 0%,
+    var(--bronze) 60%,
+    #705d45 100%
+  );
+  box-shadow: 
+    inset 0 2px 4px rgba(255, 255, 255, 0.3),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.2),
+    0 3px 6px rgba(0, 0, 0, 0.15);
+}
+
+.t-rim {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  right: 2px;
+  bottom: 2px;
+  border-radius: 50%;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.t-hole {
+  width: 16px;
+  height: 16px;
+  background-color: var(--bg-paper);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.t-char {
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  font-weight: 700;
+  color: rgba(0, 0, 0, 0.6);
+  position: absolute;
+  margin-left: 20px;
+}
+
+.t-front { transform: rotateY(0deg); }
+.t-back { transform: rotateY(180deg); }
+
+.t-coin.flipping {
+  animation: tCoinFlip 0.6s ease-in-out;
+}
+
+@keyframes tCoinFlip {
+  0% { transform: rotateY(0deg); }
+  100% { transform: rotateY(360deg); }
+}
+
+/* 摇卦按钮 */
+.btn-cast {
+  width: 100%;
+  max-width: 200px;
+  padding: 1.25rem 2rem;
+  background-color: var(--ink-deep);
+  color: var(--bg-paper);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.btn-cast:hover {
+  background-color: var(--ink-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.btn-cast:active {
+  transform: translateY(0);
+}
+
+.btn-cast:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn-cast-text {
+  font-family: var(--font-kai);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.5em;
+}
+
+/* 结果预览 */
+.cast-preview {
+  margin-top: 1.5rem;
+  text-align: center;
+  padding: 1rem;
+  background: rgba(176, 168, 154, 0.1);
+  border-radius: 4px;
+}
+
+.preview-sum {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--ink-deep);
+}
+
+.preview-line {
+  font-size: 0.875rem;
+  color: var(--ink-mid);
+  margin-top: 0.25rem;
+}
+
+/* ===== 成卦页 ===== */
+#hexagram {
+  justify-content: flex-start;
+}
+
+.hexagram-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2rem;
+  padding: 1rem 0;
+}
+
+/* 卦卡片 */
+.hex-card {
+  width: 100%;
+  max-width: 320px;
+  position: relative;
+}
+
+.hex-card-inner {
+  position: relative;
+  padding: 2.5rem 2rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(176, 168, 154, 0.4);
+  border-radius: 4px;
+  box-shadow: 0 4px 16px rgba(139, 115, 85, 0.1);
+  overflow: hidden;
+}
+
+/* 卦象背景装饰 */
+.hex-bg-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8rem;
+  color: rgba(176, 168, 154, 0.08);
+  pointer-events: none;
+}
+
+.hex-main {
+  position: relative;
+  text-align: center;
+  margin-bottom: 1.5rem;
+}
+
+.hex-symbol {
+  font-size: clamp(3rem, 15vw, 5rem);
+  color: var(--ink-deep);
+  margin-bottom: 0.5rem;
+  animation: hexSymbolFadeIn 0.8s ease-out;
+}
+
+@keyframes hexSymbolFadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.hex-name {
+  font-family: var(--font-kai);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  margin-bottom: 0.25rem;
+}
+
+.hex-index {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+}
+
+/* 卦爻线 */
+.hex-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  position: relative;
+}
+
+.hex-line {
+  height: 6px;
+  display: flex;
+  justify-content: center;
+}
+
+.hex-line::before {
+  content: '';
+  width: 60%;
+  height: 3px;
+  background-color: var(--ink-deep);
+  animation: lineDrawIn 0.4s ease-out backwards;
+}
+
+.hex-line:nth-child(1)::before { animation-delay: 0.1s; }
+.hex-line:nth-child(2)::before { animation-delay: 0.2s; }
+.hex-line:nth-child(3)::before { animation-delay: 0.3s; }
+.hex-line:nth-child(4)::before { animation-delay: 0.4s; }
+.hex-line:nth-child(5)::before { animation-delay: 0.5s; }
+.hex-line:nth-child(6)::before { animation-delay: 0.6s; }
+
+@keyframes lineDrawIn {
+  from {
+    width: 0;
+    opacity: 0;
+  }
+  to {
+    width: 60%;
+    opacity: 1;
+  }
+}
+
+.hex-line.yin::before {
+  background: linear-gradient(
+    to right,
+    var(--ink-deep) 0%,
+    var(--ink-deep) 40%,
+    transparent 40%,
+    transparent 60%,
+    var(--ink-deep) 60%,
+    var(--ink-deep) 100%
+  );
+}
+
+.hex-line.change::before {
+  background-color: var(--red-seal);
+}
+
+.hex-line.change.yin::before {
+  background: linear-gradient(
+    to right,
+    var(--red-seal) 0%,
+    var(--red-seal) 40%,
+    transparent 40%,
+    transparent 60%,
+    var(--red-seal) 60%,
+    var(--red-seal) 100%
+  );
+}
+
+/* 变卦卡片 */
+.hex-bian {
+  margin-top: 1rem;
+}
+
+.hex-card-label {
+  text-align: center;
+  font-size: 0.875rem;
+  color: var(--red-seal);
+  letter-spacing: 0.3em;
+  margin-bottom: 0.75rem;
+}
+
+/* 变爻提示 */
+.change-hint {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: rgba(181, 84, 74, 0.08);
+  border-radius: 4px;
+}
+
+.change-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--red-seal);
+}
+
+.change-text {
+  font-size: 0.875rem;
+  color: var(--red-seal);
+}
+
+/* ===== 解读页 ===== */
+#reading {
+  justify-content: flex-start;
+  overflow-y: auto;
+}
+
+.reading-header {
+  position: sticky;
+  top: 0;
+  background: rgba(245, 240, 232, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 10;
+}
+
+.reading-content {
+  flex: 1;
+  max-width: 600px;
+  width: 100%;
+  margin: 0 auto;
+  padding-bottom: 2rem;
+}
+
+/* 卦象标题区 */
+.reading-hero {
+  text-align: center;
+  padding: 2rem 0 3rem;
+  border-bottom: 1px solid rgba(176, 168, 154, 0.3);
+  margin-bottom: 2rem;
+}
+
+.hero-symbol {
+  font-size: clamp(3rem, 15vw, 5rem);
+  color: var(--ink-deep);
+  margin-bottom: 0.5rem;
+}
+
+.hero-name {
+  font-family: var(--font-kai);
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  margin-bottom: 0.25rem;
+}
+
+.hero-index {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+}
+
+/* 解读区块 */
+.reading-section {
+  margin-bottom: 2.5rem;
+}
+
+/* 毛笔分隔线 */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.brush-line {
+  flex: 1;
+  height: 12px;
+  color: var(--ink-light);
+  opacity: 0.6;
+}
+
+.divider-text {
+  font-family: var(--font-kai);
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  font-weight: 700;
+  color: var(--ink-dark);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+}
+
+/* 卦辞样式 */
+.gua-ci-original {
+  font-family: var(--font-kai);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  color: var(--ink-deep);
+  line-height: 2;
+  margin-bottom: 1rem;
+}
+
+.gua-ci-meaning {
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  color: var(--ink-dark);
+  line-height: 1.9;
+}
+
+/* 象传样式 */
+.xiang-original {
+  font-family: var(--font-kai);
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  color: var(--ink-deep);
+  line-height: 2;
+  margin-bottom: 1rem;
+}
+
+.xiang-meaning {
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  color: var(--ink-dark);
+  line-height: 1.9;
+}
+
+/* 付费区域 */
+.paywall-content {
+  position: relative;
+  min-height: 120px;
+}
+
+.paywall-overlay {
+  position: absolute;
+  top: 0;
+  left: -1rem;
+  right: -1rem;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 5;
+}
+
+.paywall-glass {
+  background: rgba(245, 240, 232, 0.85);
+  backdrop-filter: blur(8px);
+  padding: 1.5rem 2rem;
+  border-radius: 4px;
+  border: 1px solid rgba(176, 168, 154, 0.3);
+}
+
+.paywall-overlay.hidden {
+  display: none;
+}
+
+.btn-unlock {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  background-color: var(--red-seal);
+  color: var(--bg-paper);
+  border: none;
+  border-radius: 2px;
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+  font-family: var(--font-serif);
+  font-size: 0.875rem;
+}
+
+.btn-unlock:hover {
+  background-color: #9a4a42;
+}
+
+.unlock-icon {
+  font-size: 0.75rem;
+}
+
+.summary-text,
+.advice-text {
+  font-size: clamp(0.875rem, 3vw, 1rem);
+  color: var(--ink-dark);
+  line-height: 1.9;
+  transition: filter var(--transition-normal) ease;
+}
+
+.summary-text.blur,
+.advice-text.blur {
+  filter: blur(4px);
+  user-select: none;
+}
+
+/* 解读页操作 */
+.reading-actions {
+  position: sticky;
+  bottom: 0;
+  background: rgba(245, 240, 232, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 0;
+  margin-top: 2rem;
+}
+
+/* ===== 分享页 ===== */
+#share {
+  justify-content: flex-start;
+}
+
+.share-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem 0;
+}
+
+.share-card-wrapper {
+  width: 100%;
+  max-width: 320px;
+}
+
+/* 分享卡片 */
+.share-card {
+  position: relative;
+  aspect-ratio: 3 / 4;
+  background: linear-gradient(
+    135deg,
+    #2a2520 0%,
+    #1a1815 50%,
+    #0f0e0d 100%
+  );
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+}
+
+.share-card-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+}
+
+/* 水墨晕染效果 */
+.share-ink-wash {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(ellipse 100% 60% at 50% 100%, rgba(255, 255, 255, 0.03) 0%, transparent 70%),
+    radial-gradient(ellipse 80% 40% at 20% 80%, rgba(139, 115, 85, 0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 30% at 80% 70%, rgba(139, 115, 85, 0.03) 0%, transparent 50%);
+}
+
+.share-card-content {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 2rem 1.5rem;
+  color: #f5f0e8;
+}
+
+.share-lunar-date {
+  font-size: 0.75rem;
+  color: rgba(245, 240, 232, 0.5);
+  letter-spacing: 0.2em;
+}
+
+.share-decor {
+  margin: 0.5rem 0;
+}
+
+.decor-dot {
+  color: rgba(245, 240, 232, 0.3);
+  font-size: 0.5rem;
+}
+
+.share-hexagram {
+  text-align: center;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.share-symbol {
+  font-size: clamp(3rem, 12vw, 4rem);
+  color: #f5f0e8;
+  margin-bottom: 0.5rem;
+}
+
+.share-name {
+  font-family: var(--font-kai);
+  font-size: clamp(1.25rem, 5vw, 1.5rem);
+  font-weight: 700;
+  color: var(--gold-foil);
+}
+
+.share-separator {
+  width: 60%;
+  margin: 1rem 0;
+}
+
+.share-brush-line {
+  width: 100%;
+  height: 8px;
+  color: rgba(245, 240, 232, 0.2);
+}
+
+.share-quote {
+  font-family: var(--font-kai);
+  font-size: clamp(0.875rem, 3.5vw, 1rem);
+  color: rgba(245, 240, 232, 0.85);
+  line-height: 1.8;
+  text-align: center;
+  max-width: 90%;
+}
+
+.share-guaci {
+  font-size: 0.75rem;
+  color: rgba(245, 240, 232, 0.6);
+  line-height: 1.6;
+}
+
+.share-brand {
+  text-align: center;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(245, 240, 232, 0.15);
+}
+
+.brand-name {
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold-foil);
+  letter-spacing: 0.2em;
+}
+
+.brand-slogan {
+  font-size: 0.625rem;
+  color: rgba(245, 240, 232, 0.4);
+  letter-spacing: 0.3em;
+  margin-top: 0.25rem;
+}
+
+.share-hint {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  margin-top: 1rem;
+}
+
+/* ===== 历史页 ===== */
+#history {
+  justify-content: flex-start;
+}
+
+.history-content {
+  flex: 1;
+  max-width: 600px;
+  width: 100%;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid rgba(176, 168, 154, 0.3);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all var(--transition-fast) ease;
+}
+
+.history-item:hover {
+  background: rgba(176, 168, 154, 0.05);
+  transform: translateX(4px);
+}
+
+.history-item-symbol {
+  font-size: 2rem;
+  color: var(--ink-deep);
+  width: 3rem;
+  text-align: center;
+}
+
+.history-item-info {
+  flex: 1;
+}
+
+.history-item-date {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  margin-bottom: 0.25rem;
+}
+
+.history-item-name {
+  font-family: var(--font-kai);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink-deep);
+}
+
+.history-item-arrow {
+  color: var(--ink-light);
+  font-size: 0.875rem;
+}
+
+.history-empty {
+  text-align: center;
+  padding: 4rem 2rem;
+}
+
+.empty-icon {
+  font-size: 2rem;
+  color: var(--ink-light);
+  margin-bottom: 1rem;
+}
+
+.history-empty p {
+  color: var(--ink-mid);
+  margin-bottom: 0.5rem;
+}
+
+.empty-hint {
+  font-size: 0.75rem;
+}
+
+/* ===== 页面操作按钮组 ===== */
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 2rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(176, 168, 154, 0.3);
+}
+
+/* ===== 响应式设计 ===== */
+@media (max-width: 480px) {
+  section {
+    padding: 4vw;
+  }
+  
+  #home {
+    padding: 8vw 4vw;
+  }
+  
+  .home-title {
+    letter-spacing: 0.2em;
+  }
+  
+  .btn-scroll {
+    padding: 1rem 1.5rem;
+  }
+  
+  .coin {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .coin-1 { transform: translate(-50%, -50%) translateX(-45px) translateY(8px); }
+  .coin-2 { transform: translate(-50%, -50%) translateX(0) translateY(-8px); }
+  .coin-3 { transform: translate(-50%, -50%) translateX(45px) translateY(8px); }
+  
+  .t-coin {
+    width: 55px;
+    height: 55px;
+  }
+}
+
+/* ===== 滚动条美化 ===== */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(176, 168, 154, 0.4);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(176, 168, 154, 0.6);
+}
+
+/* ===== 文字选中样式 ===== */
+::selection {
+  background: rgba(181, 84, 74, 0.2);
+  color: var(--ink-deep);
+}
+
+/* ===== 无障碍 ===== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
