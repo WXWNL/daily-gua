@@ -3,74 +3,91 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>每日一卦 - 与古人对话</title>
+  <title>每日一卦 · 与古人对话</title>
   
-  <!-- 字体：思源宋体 + 霞鹜文楷 -->
+  <!-- Google Fonts: 马善政(书法) + 站酷小薇(标题) + 思源宋体 -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=LXGW+WenKai:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Ma+Shan+Zheng&family=Noto+Serif+SC:wght@300;400;600;700&family=ZCOOL+XiaoWei&family=LXGW+WenKai:wght@400;700&display=swap" rel="stylesheet">
   
   <!-- html2canvas CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style-additions.css">
+  <link rel="stylesheet" href="css/style-compact.css">
+  <link rel="stylesheet" href="css/style-hex-fix.css">
+  <link rel="stylesheet" href="css/style-yao-color.css">
 </head>
 <body>
-  <!-- 水墨山水背景层 -->
+  <!-- 墨韵背景层 -->
   <div class="ink-bg">
     <div class="ink-mountain"></div>
     <div class="ink-mist"></div>
+    <div class="ink-particles"></div>
   </div>
+  
+  <!-- 墨滴装饰 -->
+  <div class="ink-splash ink-splash-1"></div>
+  <div class="ink-splash ink-splash-2"></div>
   
   <div id="app">
     <!-- ===== 首页 ===== -->
     <section id="home" class="active">
       <div class="home-content">
+        <!-- 印章装饰 -->
+        <div class="home-seal" aria-label="问卦印章">问卦</div>
+        
         <!-- 主标题区 -->
         <div class="home-header">
-          <h1 class="home-title">
-            <span class="title-char">每</span>
-            <span class="title-char">日</span>
-            <span class="title-char">一</span>
-            <span class="title-char">卦</span>
+          <h1 class="home-title" aria-label="每日一卦">
+            <span class="title-char" aria-hidden="true">每</span>
+            <span class="title-char" aria-hidden="true">日</span>
+            <span class="title-char" aria-hidden="true">一</span>
+            <span class="title-char" aria-hidden="true">卦</span>
           </h1>
-          <div class="home-seal">问卦</div>
           <p class="home-subtitle">象 · 辞 · 占 · 卜</p>
         </div>
         
-        <!-- 今日已起卦状态（默认隐藏） -->
-        <div id="todayGuaState" class="today-gua-state" style="display: none;">
-          <div class="today-gua-label">今日卦象</div>
-          <div class="today-gua-symbol" id="todaySymbol">☰</div>
+        <!-- 今日已起卦状态 -->
+        <div id="todayGuaState" class="today-gua-state" style="display: none;" role="status" aria-live="polite">
+          <div class="today-gua-label">今日已问</div>
+          <div class="today-gua-symbol" id="todaySymbol" aria-label="卦象符号">☰</div>
           <div class="today-gua-name" id="todayName">乾为天</div>
           <div class="today-gua-ci" id="todayCi">元，亨，利，贞。</div>
           <div class="today-gua-actions">
-            <button class="btn btn-primary" onclick="goToReading()">查看完整解读</button>
-            <button class="btn btn-text" onclick="resetAndCast()">重新起卦</button>
+            <button class="btn btn-primary btn-reshow" onclick="goToReading()">查看今日卦象</button>
+            <button class="btn btn-reshow-gua" onclick="resetAndCast()" aria-label="重新起卦">
+              <span class="reshow-icon" aria-hidden="true">◈</span>
+              <span>重新起卦</span>
+            </button>
           </div>
         </div>
         
         <!-- 默认起卦入口 -->
         <div id="homeActions" class="home-actions">
-          <!-- 主按钮：一键摇卦 -->
-          <button class="btn btn-scroll" onclick="startOneKeyCasting()">
+          <button class="btn-scroll" onclick="startOneKeyCasting()" aria-label="一键摇卦起占">
             <span class="btn-scroll-inner">
               <span class="btn-text-main">摇 卦 起 占</span>
               <span class="btn-text-sub">一键六爻 · 即刻成卦</span>
             </span>
           </button>
           
-          <!-- 次级入口 -->
           <div class="secondary-links">
-            <button class="link-traditional" onclick="startTraditionalCasting()">
-              <span class="link-icon">◈</span>
+            <button class="link-traditional" onclick="startTraditionalCasting()" aria-label="逐爻摇卦">
+              <span class="link-icon" aria-hidden="true">◈</span>
               <span>逐爻摇卦（传统仪式）</span>
             </button>
-            <button class="link-history" onclick="goToHistory()">
-              <span class="link-icon">◈</span>
+            <button class="link-history" onclick="goToHistory()" aria-label="历史记录">
+              <span class="link-icon" aria-hidden="true">◈</span>
               <span>历史记录</span>
             </button>
           </div>
+        </div>
+        
+        <!-- 底部引言 -->
+        <div class="home-footer-quote">
+          <p>「天行健，君子以自强不息」</p>
         </div>
       </div>
     </section>
@@ -79,9 +96,8 @@
     <section id="oneKeyCasting">
       <div class="casting-overlay">
         <div class="casting-stage">
-          <!-- 爻位指示器 -->
           <div class="yao-indicator">
-            <div class="yao-dots" id="yaoDots">
+            <div class="yao-dots" id="yaoDots" role="progressbar" aria-label="摇卦进度">
               <span class="dot"></span>
               <span class="dot"></span>
               <span class="dot"></span>
@@ -92,8 +108,7 @@
             <div class="yao-text" id="yaoText">初爻</div>
           </div>
           
-          <!-- 铜钱动画区 -->
-          <div class="coins-stage" id="coinsStage">
+          <div class="coins-stage" id="coinsStage" aria-label="铜钱投掷区">
             <div class="coin-container" id="coinContainer">
               <div class="coin coin-1" data-coin="0">
                 <div class="coin-face coin-front">
@@ -134,13 +149,11 @@
             </div>
           </div>
           
-          <!-- 单次结果展示 -->
-          <div class="cast-result" id="castResult">
+          <div class="cast-result" id="castResult" aria-live="polite">
             <div class="result-sum" id="resultSum">7</div>
             <div class="result-name" id="resultName">少阳</div>
           </div>
           
-          <!-- 进度提示 -->
           <div class="casting-hint" id="castingHint">铜钱翻滚中...</div>
         </div>
       </div>
@@ -149,12 +162,11 @@
     <!-- ===== 逐爻摇卦页 ===== -->
     <section id="traditionalCasting">
       <div class="page-header">
-        <button class="btn-back" onclick="goToHome()">← 返回</button>
+        <button class="btn-back" onclick="goToHome()" aria-label="返回首页">←</button>
         <h2 class="page-title">逐爻摇卦</h2>
       </div>
       
       <div class="traditional-content">
-        <!-- 爻位显示区 -->
         <div class="yao-display-area" id="yaoDisplayArea">
           <div class="yao-slots">
             <div class="yao-slot" data-index="5"></div>
@@ -166,13 +178,11 @@
           </div>
         </div>
         
-        <!-- 当前爻提示 -->
         <div class="current-yao-hint">
           <span class="current-yao-label">当前</span>
           <span class="current-yao-name" id="currentYaoName">初爻</span>
         </div>
         
-        <!-- 铜钱区 -->
         <div class="traditional-coins" id="traditionalCoins">
           <div class="t-coin" data-coin="0">
             <div class="t-coin-face t-front">
@@ -209,13 +219,11 @@
           </div>
         </div>
         
-        <!-- 摇卦按钮 -->
-        <button class="btn btn-cast" id="castBtn" onclick="castTraditional()">
+        <button class="btn btn-cast" id="castBtn" onclick="castTraditional()" aria-label="摇卦">
           <span class="btn-cast-text">摇 卦</span>
         </button>
         
-        <!-- 结果预览 -->
-        <div class="cast-preview" id="castPreview" style="display: none;">
+        <div class="cast-preview" id="castPreview" style="display: none;" aria-live="polite">
           <div class="preview-sum" id="previewSum"></div>
           <div class="preview-line" id="previewLine"></div>
         </div>
@@ -225,42 +233,35 @@
     <!-- ===== 成卦页 ===== -->
     <section id="hexagram">
       <div class="page-header">
-        <button class="btn-back" onclick="goToHome()">← 返回</button>
+        <button class="btn-back" onclick="goToHome()" aria-label="返回首页">←</button>
         <h2 class="page-title">成卦</h2>
       </div>
       
       <div class="hexagram-content">
-        <!-- 本卦卡片 -->
         <div class="hex-card" id="benCard">
           <div class="hex-card-inner">
-            <div class="hex-bg-symbol" id="benBgSymbol">☰</div>
+            <div class="hex-bg-symbol" id="benBgSymbol" aria-hidden="true">☰</div>
             <div class="hex-main">
-              <div class="hex-symbol" id="hexSymbol">☰</div>
+              <div class="hex-symbol" id="hexSymbol" aria-label="本卦符号">☰</div>
               <div class="hex-name" id="hexName">乾为天</div>
               <div class="hex-index" id="hexIndex">第一卦</div>
             </div>
-            <div class="hex-lines" id="hexLines">
-              <!-- 爻线由JS生成 -->
-            </div>
+            <div class="hex-lines" id="hexLines" aria-label="六爻"></div>
           </div>
         </div>
         
-        <!-- 变卦卡片（有条件显示） -->
         <div class="hex-card hex-bian" id="bianCard" style="display: none;">
           <div class="hex-card-label">变卦</div>
           <div class="hex-card-inner">
-            <div class="hex-bg-symbol" id="bianBgSymbol">☷</div>
+            <div class="hex-bg-symbol" id="bianBgSymbol" aria-hidden="true">☷</div>
             <div class="hex-main">
               <div class="hex-symbol" id="bianSymbol">☷</div>
               <div class="hex-name" id="bianName">坤为地</div>
             </div>
-            <div class="hex-lines" id="bianLines">
-              <!-- 爻线由JS生成 -->
-            </div>
+            <div class="hex-lines" id="bianLines"></div>
           </div>
         </div>
         
-        <!-- 变爻提示 -->
         <div class="change-hint" id="changeHint" style="display: none;">
           <span class="change-dot"></span>
           <span class="change-text">有变爻，可查看变卦解读</span>
@@ -276,20 +277,18 @@
     <!-- ===== 解读页 ===== -->
     <section id="reading">
       <div class="page-header reading-header">
-        <button class="btn-back" onclick="goToHexagram()">← 返回</button>
+        <button class="btn-back" onclick="goToHexagram()" aria-label="返回">←</button>
       </div>
       
       <div class="reading-content">
-        <!-- 卦象标题区 -->
         <div class="reading-hero">
-          <div class="hero-symbol" id="readingSymbol">☰</div>
+          <div class="hero-symbol" id="readingSymbol" aria-label="卦象">☰</div>
           <h2 class="hero-name" id="readingGuaName">乾为天</h2>
           <div class="hero-index" id="readingIndex">第一卦</div>
         </div>
         
-        <!-- 卦辞 -->
         <div class="reading-section">
-          <div class="section-divider">
+          <div class="section-divider" aria-hidden="true">
             <svg viewBox="0 0 200 12" class="brush-line">
               <path d="M0,6 Q50,2 100,6 T200,6" stroke="currentColor" fill="none" stroke-width="1.5"/>
             </svg>
@@ -302,9 +301,8 @@
           <div class="gua-ci-meaning" id="readingGuaCiShiyi">乾卦象征天，具有元始、亨通、和谐有利、正固持久四德。</div>
         </div>
         
-        <!-- 象传 -->
         <div class="reading-section">
-          <div class="section-divider">
+          <div class="section-divider" aria-hidden="true">
             <svg viewBox="0 0 200 12" class="brush-line">
               <path d="M0,6 Q50,2 100,6 T200,6" stroke="currentColor" fill="none" stroke-width="1.5"/>
             </svg>
@@ -317,9 +315,8 @@
           <div class="xiang-meaning" id="readingXiangShiyi">天道刚健运行不息，君子应当效法天道，自我奋发图强。</div>
         </div>
         
-        <!-- 通俗解读（付费区） -->
         <div class="reading-section paywall-section">
-          <div class="section-divider">
+          <div class="section-divider" aria-hidden="true">
             <svg viewBox="0 0 200 12" class="brush-line">
               <path d="M0,6 Q50,2 100,6 T200,6" stroke="currentColor" fill="none" stroke-width="1.5"/>
             </svg>
@@ -330,20 +327,21 @@
           </div>
           <div class="paywall-content" id="paywallContent">
             <div class="paywall-overlay" id="paywallOverlay">
+              <span class="paywall-lock-icon" aria-hidden="true">◈</span>
               <div class="paywall-glass">
-                <button class="btn btn-unlock" onclick="unlockPremium()">
-                  <span class="unlock-icon">◈</span>
+                <button class="btn btn-unlock" onclick="unlockPremium()" aria-label="解锁完整解读">
+                  <span class="unlock-icon" aria-hidden="true">◈</span>
                   <span>解锁完整解读</span>
                 </button>
               </div>
+              <span class="paywall-hint">解锁后查看专属解读</span>
             </div>
             <div class="summary-text blur" id="readingSummary">乾卦代表刚健进取之力。今日运势强劲，适合开拓新领域、展现领导才能。保持积极心态，天道酬勤。</div>
           </div>
         </div>
         
-        <!-- 行动建议（付费区） -->
         <div class="reading-section paywall-section">
-          <div class="section-divider">
+          <div class="section-divider" aria-hidden="true">
             <svg viewBox="0 0 200 12" class="brush-line">
               <path d="M0,6 Q50,2 100,6 T200,6" stroke="currentColor" fill="none" stroke-width="1.5"/>
             </svg>
@@ -354,12 +352,14 @@
           </div>
           <div class="paywall-content">
             <div class="paywall-overlay" id="paywallOverlay2">
+              <span class="paywall-lock-icon" aria-hidden="true">◈</span>
               <div class="paywall-glass">
-                <button class="btn btn-unlock" onclick="unlockPremium()">
-                  <span class="unlock-icon">◈</span>
+                <button class="btn btn-unlock" onclick="unlockPremium()" aria-label="解锁完整解读">
+                  <span class="unlock-icon" aria-hidden="true">◈</span>
                   <span>解锁完整解读</span>
                 </button>
               </div>
+              <span class="paywall-hint">解锁后查看专属建议</span>
             </div>
             <div class="advice-text blur" id="readingAdvice">今日宜：开拓创新、展现才能、积极行动。忌：畏首畏尾、消极等待。幸运色：金色。贵人方位：西北。</div>
           </div>
@@ -375,53 +375,49 @@
     <!-- ===== 分享页 ===== -->
     <section id="share">
       <div class="page-header">
-        <button class="btn-back" onclick="goToReading()">← 返回</button>
+        <button class="btn-back" onclick="goToReading()" aria-label="返回">←</button>
         <h2 class="page-title">分享</h2>
       </div>
       
       <div class="share-content">
-        <!-- 分享卡片预览 -->
         <div class="share-card-wrapper">
+          <!-- 生成中遮罩 -->
+          <div class="share-generating-overlay" id="shareGeneratingOverlay">
+            <div class="share-spinner"></div>
+            <div class="share-generating-text">正在生成分享图...</div>
+          </div>
           <div class="share-card" id="shareCard">
             <div class="share-card-bg">
               <div class="share-ink-wash"></div>
             </div>
             <div class="share-card-content">
-              <!-- 农历日期 -->
               <div class="share-lunar-date" id="shareLunarDate">甲辰年 三月廿七</div>
               
-              <!-- 分隔装饰 -->
-              <div class="share-decor">
+              <div class="share-decor" aria-hidden="true">
                 <span class="decor-dot">◈</span>
               </div>
               
-              <!-- 卦象 -->
               <div class="share-hexagram">
                 <div class="share-symbol" id="shareSymbol">☰</div>
                 <div class="share-name" id="shareName">乾为天</div>
               </div>
               
-              <!-- 分隔线 -->
-              <div class="share-separator">
+              <div class="share-separator" aria-hidden="true">
                 <svg viewBox="0 0 200 8" class="share-brush-line">
                   <path d="M0,4 Q30,1 60,4 T120,4 T200,4" stroke="currentColor" fill="none" stroke-width="1"/>
                 </svg>
               </div>
               
-              <!-- 金句 -->
               <div class="share-quote" id="shareQuote">天行健，君子以自强不息。</div>
               
-              <!-- 分隔线 -->
-              <div class="share-separator">
+              <div class="share-separator" aria-hidden="true">
                 <svg viewBox="0 0 200 8" class="share-brush-line">
                   <path d="M0,4 Q30,7 60,4 T120,4 T200,4" stroke="currentColor" fill="none" stroke-width="1"/>
                 </svg>
               </div>
               
-              <!-- 卦辞 -->
               <div class="share-guaci" id="shareGuaci">卦辞：元，亨，利，贞。</div>
               
-              <!-- 品牌水印 -->
               <div class="share-brand">
                 <div class="brand-name">每日一卦</div>
                 <div class="brand-slogan">与古人对话</div>
@@ -430,7 +426,6 @@
           </div>
         </div>
         
-        <!-- 保存提示 -->
         <p class="share-hint">长按图片保存到相册</p>
       </div>
       
@@ -443,17 +438,15 @@
     <!-- ===== 历史页 ===== -->
     <section id="history">
       <div class="page-header">
-        <button class="btn-back" onclick="goToHome()">← 返回</button>
+        <button class="btn-back" onclick="goToHome()" aria-label="返回">←</button>
         <h2 class="page-title">历史记录</h2>
       </div>
       
       <div class="history-content">
-        <div class="history-list" id="historyList">
-          <!-- 历史记录由JS生成 -->
-        </div>
+        <div class="history-list" id="historyList" role="list"></div>
         
-        <div class="history-empty" id="historyEmpty" style="display: none;">
-          <div class="empty-icon">◈</div>
+        <div class="history-empty" id="historyEmpty" style="display: none;" role="status">
+          <div class="empty-icon" aria-hidden="true">◈</div>
           <p>暂无历史记录</p>
           <p class="empty-hint">起卦后记录将自动保存</p>
         </div>
@@ -461,11 +454,25 @@
     </section>
   </div>
 
-  <!-- 脚本引入 -->
   <script src="js/yijing.js"></script>
   <script src="js/divination.js"></script>
   <script src="js/coin.js"></script>
   <script src="js/share.js"></script>
   <script src="js/app.js"></script>
+  
+  <nav class="bottom-nav" id="bottomNav" role="navigation" aria-label="主导航">
+    <button class="nav-item active" data-target="home" onclick="goToHome()" aria-label="首页">
+      <span class="nav-icon" aria-hidden="true">◈</span>
+      <span class="nav-label">首页</span>
+    </button>
+    <button class="nav-item" data-target="cast" onclick="handleNavCast()" aria-label="起卦">
+      <span class="nav-icon" aria-hidden="true">☯</span>
+      <span class="nav-label">起卦</span>
+    </button>
+    <button class="nav-item" data-target="history" onclick="goToHistory()" aria-label="历史">
+      <span class="nav-icon" aria-hidden="true">◈</span>
+      <span class="nav-label">历史</span>
+    </button>
+  </nav>
 </body>
 </html>

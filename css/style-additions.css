@@ -1,0 +1,415 @@
+/**
+ * 每日一卦 - 优化补丁
+ * 针对：字体气韵、首页按钮、解读页排版、整体意境
+ * 追加到 style.css 末尾
+ */
+
+/* ===== 一、优化：首页主按钮更具气韵 ===== */
+
+/* 重新设计卷轴按钮 - 更具仪式感 */
+.btn-scroll {
+  position: relative;
+  width: 100%;
+  max-width: 320px;
+  padding: 1.5rem 2.5rem;
+  background: var(--bg-paper);
+  border: none;
+  cursor: pointer;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  overflow: visible;
+}
+
+/* 卷轴边框效果 */
+.btn-scroll::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--ink-deep);
+  border-radius: 4px;
+  background: transparent;
+  transition: all 0.4s ease;
+}
+
+.btn-scroll::after {
+  content: '';
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  left: -8px;
+  right: -8px;
+  border-left: 3px solid var(--bronze);
+  border-right: 3px solid var(--bronze);
+  border-radius: 6px;
+  opacity: 0.6;
+}
+
+.btn-scroll:hover::before {
+  background: rgba(26, 26, 26, 0.03);
+  transform: scale(1.02);
+}
+
+.btn-scroll:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(139, 115, 85, 0.2);
+}
+
+.btn-scroll:hover::after {
+  opacity: 1;
+}
+
+.btn-text-main {
+  font-family: 'Ma Shan Zheng', 'LXGW WenKai', serif;
+  font-size: clamp(1.5rem, 6vw, 2rem);
+  color: var(--ink-deep);
+  letter-spacing: 0.4em;
+  position: relative;
+}
+
+.btn-text-main::before,
+.btn-text-main::after {
+  content: '◈';
+  font-size: 0.6em;
+  color: var(--bronze);
+  margin: 0 0.5em;
+  vertical-align: middle;
+}
+
+/* ===== 二、优化：重新起卦按钮更醒目 ===== */
+
+.btn-reshow-gua {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--ink-deep) 0%, #3a3a3a 100%);
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(26, 26, 26, 0.2);
+}
+
+.btn-reshow-gua:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(26, 26, 26, 0.3);
+}
+
+.btn-reshow-gua span:last-child {
+  font-family: 'Ma Shan Zheng', 'LXGW WenKai', serif;
+  font-size: 1.1rem;
+  color: var(--bg-paper);
+  letter-spacing: 0.2em;
+}
+
+.reshow-icon {
+  font-size: 1rem;
+  color: var(--bronze-light);
+}
+
+/* ===== 三、优化：解读页排版更精致 ===== */
+/* 解读页样式已整合到 style.css 中，此处保留其他优化样式 */
+
+/* 解读页英雄区 */
+.reading-hero {
+  text-align: center;
+  padding: 3rem 0;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.hero-symbol {
+  font-size: clamp(4rem, 15vw, 6rem);
+  margin-bottom: 1rem;
+  opacity: 0.15;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-name {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: clamp(2rem, 8vw, 3rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.3em;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-index {
+  font-size: 0.875rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+  margin-top: 0.5rem;
+}
+
+/* ===== 四、优化：成卦页更典雅 ===== */
+
+.hex-card {
+  background: rgba(255, 252, 248, 0.9);
+  border-radius: 8px;
+  padding: 2rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(139, 115, 85, 0.1);
+}
+
+.hex-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+}
+
+.hex-card-inner {
+  position: relative;
+}
+
+.hex-bg-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 8rem;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hex-main {
+  position: relative;
+  z-index: 1;
+}
+
+.hex-symbol {
+  font-size: clamp(3rem, 10vw, 4rem);
+  margin-bottom: 0.5rem;
+}
+
+.hex-name {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: clamp(1.5rem, 5vw, 2rem);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.3em;
+}
+
+.hex-index {
+  font-size: 0.75rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+  margin-top: 0.25rem;
+}
+
+/* ===== 五、优化：水墨意境增强 ===== */
+
+/* 墨滴动画 */
+.ink-splash {
+  position: fixed;
+  pointer-events: none;
+  z-index: 0;
+  opacity: 0.03;
+}
+
+.ink-splash::before {
+  content: '';
+  position: absolute;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(
+    circle,
+    var(--ink-deep) 0%,
+    transparent 70%
+  );
+  border-radius: 50%;
+  animation: inkSpread 8s ease-in-out infinite;
+}
+
+.ink-splash-1 {
+  top: 10%;
+  right: 5%;
+}
+
+.ink-splash-2 {
+  bottom: 15%;
+  left: 3%;
+}
+
+.ink-splash-2::before {
+  animation-delay: -4s;
+}
+
+@keyframes inkSpread {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.03;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.05;
+  }
+}
+
+/* ===== 六、优化：底部引言 ===== */
+
+.home-footer-quote {
+  margin-top: auto;
+  padding: 2rem 0;
+  text-align: center;
+}
+
+.home-footer-quote p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: 0.875rem;
+  color: var(--ink-light);
+  letter-spacing: 0.2em;
+  font-style: italic;
+}
+
+/* ===== 七、优化：底部导航 ===== */
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: var(--bottom-nav-height);
+  background: rgba(245, 240, 232, 0.95);
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  border-top: 1px solid var(--ink-light);
+  z-index: 100;
+  padding: 0 2rem;
+}
+
+.nav-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.25rem;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem 1rem;
+  transition: all 0.3s ease;
+  color: var(--ink-mid);
+}
+
+.nav-item.active {
+  color: var(--ink-deep);
+}
+
+.nav-item:hover {
+  color: var(--ink-dark);
+}
+
+.nav-icon {
+  font-size: 1.25rem;
+}
+
+.nav-label {
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+}
+
+/* ===== 八、优化：爻线显示 ===== */
+
+.hex-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+  margin-top: 1rem;
+}
+
+.line {
+  width: 120px;
+  height: 4px;
+  background-color: var(--ink-deep);
+  border-radius: 2px;
+  position: relative;
+}
+
+.line.yin {
+  background: linear-gradient(
+    to right,
+    var(--ink-deep) 0%,
+    var(--ink-deep) 40%,
+    transparent 40%,
+    transparent 60%,
+    var(--ink-deep) 60%,
+    var(--ink-deep) 100%
+  );
+}
+
+.line.change::after {
+  content: '◈';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--red-seal);
+}
+
+/* ===== 九、优化：响应式调整 ===== */
+
+@media (max-width: 480px) {
+  section {
+    padding: 4vw;
+    padding-bottom: calc(var(--bottom-nav-height) + 4vw);
+  }
+  
+  .btn-scroll {
+    max-width: 280px;
+    padding: 1.25rem 2rem;
+  }
+  
+  .btn-text-main {
+    letter-spacing: 0.3em;
+  }
+  
+  .btn-text-main::before,
+  .btn-text-main::after {
+    display: none;
+  }
+  
+  .reading-hero {
+    padding: 2rem 0;
+  }
+  
+  .hex-card {
+    padding: 1.5rem;
+  }
+}
+
+/* ===== 十、优化：无障碍增强 ===== */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* 高对比度模式支持 */
+@media (prefers-contrast: high) {
+  :root {
+    --ink-deep: #000;
+    --ink-dark: #222;
+    --ink-mid: #555;
+    --bg-paper: #fff;
+  }
+}

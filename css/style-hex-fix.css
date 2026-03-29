@@ -1,0 +1,318 @@
+/**
+ * 每日一卦 - 布局修复补丁
+ * 问题1: 顶部卦象被遮挡 → 调整padding/layout
+ * 问题2: 每爻显示不够清晰 → 爻线放大+间距调整
+ */
+
+/* ===== 一、修复顶部遮挡 ===== */
+
+/* 减少顶部固定元素的遮挡 */
+#app {
+  padding-top: env(safe-area-inset-top, 0px);
+}
+
+/* 确保page-header不被遮挡 */
+.page-header {
+  padding-top: 1rem;
+  min-height: auto;
+  flex-shrink: 0;
+}
+
+/* 成卦页：卦象区域优先显示 */
+.hexagram-content {
+  padding-top: 1rem;
+}
+
+/* 解读页：英雄区不被导航遮挡 */
+.reading-content {
+  padding-top: 1rem;
+}
+
+/* ===== 二、成卦页：卦象放大 ===== */
+
+.hex-card {
+  width: 100%;
+  max-width: 340px;
+  padding: 1.5rem;
+  margin: 0 auto;
+}
+
+.hex-symbol {
+  font-size: clamp(3.5rem, 12vw, 5rem);
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.hex-name {
+  font-size: clamp(1.75rem, 6vw, 2.5rem);
+  letter-spacing: 0.25em;
+}
+
+.hex-index {
+  font-size: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+/* 爻线放大，间距充足 */
+.hex-lines {
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+
+.hex-line, .line {
+  width: 140px;
+  height: 5px;
+  background-color: var(--ink-deep);
+  border-radius: 3px;
+  position: relative;
+}
+
+.hex-line.yin, .line.yin {
+  background: linear-gradient(
+    to right,
+    var(--ink-deep) 0%,
+    var(--ink-deep) 42%,
+    transparent 42%,
+    transparent 58%,
+    var(--ink-deep) 58%,
+    var(--ink-deep) 100%
+  );
+}
+
+.hex-line.change, .line.change::after {
+  content: '◈';
+  position: absolute;
+  right: -22px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: var(--red-seal);
+  font-weight: bold;
+}
+
+/* 变卦卡片 */
+.hex-bian {
+  margin-top: 1rem;
+}
+
+/* ===== 三、解读页：卦象符号放大 ===== */
+
+.reading-hero {
+  padding: 1.5rem 0 1rem;
+}
+
+.hero-symbol {
+  font-size: clamp(5rem, 18vw, 8rem);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.06;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hero-name {
+  font-size: clamp(2.25rem, 8vw, 3.5rem);
+  letter-spacing: 0.3em;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-index {
+  font-size: 0.8rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== 四、逐爻页：爻位更清晰 ===== */
+
+/* 爻槽位更大更清晰 */
+.yao-slot {
+  width: 100%;
+  max-width: 200px;
+  height: 10px;
+  background: rgba(139, 115, 85, 0.08);
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* 已填充的爻线 */
+.yao-slot.filled .slot-line {
+  display: block;
+}
+
+.slot-line {
+  width: 100%;
+  height: 5px;
+  background-color: var(--ink-deep);
+  border-radius: 3px;
+  display: none;
+}
+
+.slot-line.yin {
+  background: linear-gradient(
+    to right,
+    var(--ink-deep) 0%,
+    var(--ink-deep) 42%,
+    transparent 42%,
+    transparent 58%,
+    var(--ink-deep) 58%,
+    var(--ink-deep) 100%
+  );
+}
+
+.slot-line.change {
+  background-color: var(--ink-deep);
+  position: relative;
+}
+
+.slot-line.change::after {
+  content: '◈';
+  position: absolute;
+  right: -20px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.75rem;
+  color: var(--red-seal);
+}
+
+/* 当前爻位提示 */
+.current-yao-hint {
+  font-size: 0.9rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+  margin-bottom: 1rem;
+}
+
+/* ===== 五、逐爻铜钱放大 ===== */
+
+.coin-container {
+  width: 100%;
+  height: 220px;
+}
+
+.coin {
+  width: 90px;
+  height: 90px;
+}
+
+.coin-1 {
+  transform: translate(-50%, -50%) translateX(-65px) translateY(10px);
+}
+
+.coin-2 {
+  transform: translate(-50%, -50%) translateX(0) translateY(-10px);
+}
+
+.coin-3 {
+  transform: translate(-50%, -50%) translateX(65px) translateY(10px);
+}
+
+.coin-hole {
+  width: 22px;
+  height: 22px;
+}
+
+.coin-char {
+  font-size: 1.75rem;
+  margin-left: 28px;
+}
+
+/* ===== 六、一键摇卦页：进度和结果放大 ===== */
+
+.yao-indicator {
+  margin-bottom: 2rem;
+}
+
+.yao-dots {
+  display: flex;
+  justify-content: center;
+  gap: 1.2rem;
+}
+
+.yao-dots .dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background-color: var(--ink-light);
+  transition: all 0.3s ease;
+}
+
+.yao-dots .dot.active {
+  background-color: var(--ink-deep);
+  transform: scale(1.4);
+  box-shadow: 0 0 8px rgba(26, 26, 26, 0.3);
+}
+
+.yao-dots .dot.done {
+  background-color: var(--bronze);
+}
+
+.yao-text {
+  font-size: 1.1rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.25em;
+  margin-top: 0.75rem;
+  font-family: 'Ma Shan Zheng', serif;
+}
+
+.cast-result {
+  margin-top: 1.5rem;
+}
+
+.result-sum {
+  font-size: 3rem;
+  font-weight: 700;
+  color: var(--ink-deep);
+  font-family: 'Ma Shan Zheng', serif;
+  letter-spacing: 0.1em;
+}
+
+.result-name {
+  font-size: 1.25rem;
+  color: var(--ink-mid);
+  letter-spacing: 0.3em;
+  margin-top: 0.5rem;
+  font-family: 'Ma Shan Zheng', serif;
+}
+
+/* ===== 七、首页今日卦象放大 ===== */
+
+.today-gua-state {
+  padding: 1.5rem 1rem;
+  margin: 1rem 0;
+}
+
+.today-gua-symbol {
+  font-size: 3.5rem;
+  margin: 0.75rem 0;
+  color: var(--ink-light);
+}
+
+.today-gua-name {
+  font-size: 1.75rem;
+  letter-spacing: 0.2em;
+}
+
+.today-gua-ci {
+  font-size: 0.95rem;
+  letter-spacing: 0.1em;
+  max-width: 280px;
+  margin: 0.5rem auto;
+}
+
+/* ===== 八、底部操作区 ===== */
+
+.page-actions {
+  margin-top: 1.5rem;
+}
+
+.btn {
+  max-width: 260px;
+  padding: 0.85rem 1.5rem;
+  font-size: 0.95rem;
+}

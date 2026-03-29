@@ -77,6 +77,42 @@ function switchSection(sectionId) {
   });
   document.getElementById(sectionId).classList.add('active');
   window.scrollTo(0, 0);
+  
+  // 更新底部导航状态
+  updateBottomNav(sectionId);
+}
+
+/**
+ * 更新底部导航激活状态
+ */
+function updateBottomNav(sectionId) {
+  const navItems = document.querySelectorAll('.nav-item');
+  navItems.forEach(item => {
+    item.classList.remove('active');
+  });
+  
+  const targetItem = document.querySelector(`.nav-item[data-target="${sectionId}"]`);
+  if (targetItem) {
+    targetItem.classList.add('active');
+  }
+}
+
+/**
+ * 处理底部导航"起卦"点击
+ * 根据当前状态决定动作
+ */
+function handleNavCast() {
+  const hasTodayRecord = divination.checkDailyLimit();
+  
+  if (hasTodayRecord) {
+    // 已有今日记录，询问是否重新起卦
+    if (confirm('今日已起卦，是否重新起卦？')) {
+      resetAndCast();
+    }
+  } else {
+    // 无今日记录，直接开始起卦
+    startOneKeyCasting();
+  }
 }
 
 function goToHome() {

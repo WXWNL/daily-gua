@@ -1,0 +1,6 @@
+# Ignore docs and temp files (not needed for static site)
+*.md
+*.py
+deploy.bat
+deploy.ps1
+netlify.toml

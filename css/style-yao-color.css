@@ -1,0 +1,151 @@
+/**
+ * 每日一卦 - 爻线红黑配色
+ * 阳爻：黑色实线（墨色）
+ * 阴爻：红色断线（朱砂色）
+ * 变爻：加粗+金色标记
+ */
+
+/* ===== 爻线基础样式 ===== */
+
+.hex-line {
+  width: 140px;
+  height: 5px;
+  border-radius: 3px;
+  margin: 0 auto;
+  position: relative;
+}
+
+/* ===== 阳爻：墨色实线 ===== */
+
+.hex-line:not(.yin) {
+  background-color: #1a1a1a;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* ===== 阴爻：朱砂红色断线 ===== */
+
+.hex-line.yin {
+  background: linear-gradient(
+    to right,
+    #b5544a 0%,
+    #b5544a 40%,
+    transparent 40%,
+    transparent 60%,
+    #b5544a 60%,
+    #b5544a 100%
+  );
+  box-shadow: 0 1px 2px rgba(181, 84, 74, 0.2);
+}
+
+/* ===== 变爻：加粗 + 金色标记 ===== */
+
+/* 老阳变爻 */
+.hex-line.change:not(.yin) {
+  background-color: #1a1a1a;
+  height: 6px;
+  width: 145px;
+  box-shadow: 0 0 6px rgba(201, 169, 110, 0.5);
+}
+
+.hex-line.change:not(.yin)::after {
+  content: '◈';
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: #c9a96e;
+}
+
+/* 老阴变爻 */
+.hex-line.yin.change {
+  background: linear-gradient(
+    to right,
+    #b5544a 0%,
+    #b5544a 40%,
+    transparent 40%,
+    transparent 60%,
+    #b5544a 60%,
+    #b5544a 100%
+  );
+  height: 6px;
+  width: 145px;
+}
+
+.hex-line.yin.change::after {
+  content: '◈';
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: #c9a96e;
+}
+
+/* ===== 兼容原有的 .line 类 ===== */
+
+.line {
+  width: 140px;
+  height: 5px;
+  border-radius: 3px;
+  background-color: #1a1a1a;
+}
+
+.line.yin {
+  background: linear-gradient(
+    to right,
+    #b5544a 0%,
+    #b5544a 40%,
+    transparent 40%,
+    transparent 60%,
+    #b5544a 60%,
+    #b5544a 100%
+  );
+}
+
+.line.change::after {
+  content: '◈';
+  position: absolute;
+  right: -24px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 0.85rem;
+  color: #c9a96e;
+}
+
+.line.change {
+  box-shadow: 0 0 6px rgba(201, 169, 110, 0.5);
+}
+
+/* ===== 一键摇卦页爻位进度点 ===== */
+
+.yao-dots .dot.active {
+  background-color: #1a1a1a;
+  box-shadow: 0 0 6px rgba(26, 26, 26, 0.4);
+}
+
+.yao-dots .dot.done {
+  background-color: #b5544a;
+}
+
+/* ===== 逐爻页爻槽 ===== */
+
+.slot-line {
+  background-color: #1a1a1a;
+}
+
+.slot-line.yin {
+  background: linear-gradient(
+    to right,
+    #b5544a 0%,
+    #b5544a 40%,
+    transparent 40%,
+    transparent 60%,
+    #b5544a 60%,
+    #b5544a 100%
+  );
+}
+
+.slot-line.change {
+  box-shadow: 0 0 6px rgba(201, 169, 110, 0.5);
+}

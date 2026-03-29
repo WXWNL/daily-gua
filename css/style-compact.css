@@ -1,0 +1,728 @@
+/**
+ * 每日一卦 - 布局收紧补丁
+ * 问题1: 布局松散 → 减小间距，增加层次感
+ * 问题2: 英文fallback → 确保字体栈优先中文字体
+ */
+
+:root {
+  /* 收紧基础间距 */
+  --space-xs: 0.5rem;
+  --space-sm: 0.75rem;
+  --space-md: 1rem;
+  --space-lg: 1.5rem;
+  --space-xl: 2rem;
+  --space-2xl: 3rem;
+  
+  /* 收紧字号 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 2rem;
+  --text-4xl: 2.5rem;
+}
+
+/* ===== 全局收紧 ===== */
+section {
+  padding: var(--space-lg) !important;
+  padding-bottom: calc(var(--bottom-nav-height) + var(--space-lg)) !important;
+}
+
+/* ===== 首页收紧 ===== */
+.home-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  padding-top: var(--space-lg);
+}
+
+.home-header {
+  text-align: center;
+  margin-bottom: var(--space-xl);
+}
+
+/* 首页视觉冲击增强 - 紧凑版保持较大标题 */
+.home-title {
+  font-family: 'Ma Shan Zheng', 'LXGW WenKai', 'Noto Serif SC', 'KaiTi', serif;
+  font-size: clamp(2.8rem, 12vw, 4.5rem); /* 保持较大字号 */
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.2em;
+  margin-bottom: var(--space-md);
+  line-height: 1.3;
+}
+
+.home-title .title-char {
+  display: inline-block;
+  animation: titleFadeIn 0.5s ease-out backwards;
+}
+
+.home-title .title-char:nth-child(1) { animation-delay: 0.05s; }
+.home-title .title-char:nth-child(2) { animation-delay: 0.1s; }
+.home-title .title-char:nth-child(3) { animation-delay: 0.15s; }
+.home-title .title-char:nth-child(4) { animation-delay: 0.2s; }
+
+.home-subtitle {
+  font-size: var(--text-sm);
+  color: var(--ink-mid);
+  letter-spacing: 0.6em;
+  margin-top: var(--space-sm);
+}
+
+/* 印章收紧 - 但保持较大尺寸 */
+.home-seal {
+  display: inline-block;
+  width: 3.5rem; /* 保持较大尺寸 */
+  height: 3.5rem;
+  line-height: 3.5rem;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--bg-paper);
+  background-color: var(--red-seal);
+  border-radius: 4px;
+  margin: var(--space-md) 0;
+  transform: rotate(-5deg);
+  box-shadow: 
+    inset 0 0 0 2px rgba(0, 0, 0, 0.12),
+    2px 2px 5px rgba(0, 0, 0, 0.2),
+    0 0 15px rgba(181, 84, 74, 0.15);
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  letter-spacing: 0.1em;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* 首页按钮区收紧 */
+.home-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  margin: var(--space-lg) 0;
+  width: 100%;
+}
+
+/* 今日已起卦状态收紧 */
+.today-gua-state {
+  text-align: center;
+  padding: var(--space-lg) var(--space-md);
+  margin: var(--space-md) 0;
+  background: rgba(255, 252, 248, 0.8);
+  border-radius: 8px;
+  border: 1px solid var(--ink-light);
+  width: 100%;
+}
+
+.today-gua-label {
+  font-size: var(--text-xs);
+  color: var(--ink-mid);
+  letter-spacing: 0.3em;
+  margin-bottom: var(--space-sm);
+}
+
+.today-gua-symbol {
+  font-size: 3rem;
+  margin: var(--space-sm) 0;
+  color: var(--ink-light);
+}
+
+.today-gua-name {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-2xl);
+  color: var(--ink-deep);
+  letter-spacing: 0.2em;
+  margin: var(--space-xs) 0;
+}
+
+.today-gua-ci {
+  font-size: var(--text-sm);
+  color: var(--ink-mid);
+  letter-spacing: 0.1em;
+  margin: var(--space-xs) 0 var(--space-md);
+}
+
+.today-gua-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+}
+
+/* 底部引言收紧 */
+.home-footer-quote {
+  margin-top: auto;
+  padding: var(--space-lg) 0 var(--space-md);
+  text-align: center;
+}
+
+.home-footer-quote p {
+  font-family: 'Noto Serif SC', serif;
+  font-size: var(--text-xs);
+  color: var(--ink-light);
+  letter-spacing: 0.15em;
+  font-style: italic;
+}
+
+/* ===== 解读页收紧 ===== */
+.reading-content {
+  max-width: 540px;
+  margin: 0 auto;
+  padding: 0 var(--space-sm);
+}
+
+.reading-hero {
+  text-align: center;
+  padding: var(--space-lg) 0 var(--space-md);
+  position: relative;
+}
+
+.hero-symbol {
+  font-size: 4rem;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.08;
+  z-index: 0;
+}
+
+.hero-name {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-3xl);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.2em;
+  position: relative;
+  z-index: 1;
+}
+
+.hero-index {
+  font-size: var(--text-xs);
+  color: var(--ink-mid);
+  letter-spacing: 0.2em;
+  margin-top: var(--space-xs);
+}
+
+.reading-section {
+  margin-bottom: var(--space-lg);
+}
+
+/* 解读页节奏优化 - 紧凑版 */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-sm);
+  margin: var(--space-lg) 0 var(--space-md);
+}
+
+.brush-line {
+  flex: 1;
+  height: 8px;
+  color: var(--ink-light);
+  opacity: 0.5;
+}
+
+.divider-text {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-xs); /* 稍微调小 */
+  color: var(--ink-mid);
+  letter-spacing: 0.3em;
+  white-space: nowrap;
+  padding: 0 var(--space-xs);
+}
+
+/* 卦辞原文 - 突出 */
+.gua-ci-original {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: clamp(1.125rem, 4.5vw, 1.375rem); /* 较大字号 */
+  font-weight: 700;
+  color: var(--ink-deep);
+  line-height: 2;
+  text-align: left;
+  padding: var(--space-md);
+  padding-left: 2.5rem;
+  letter-spacing: 0.08em;
+  background: rgba(176, 168, 154, 0.06);
+  border-left: 3px solid var(--ink-deep);
+  border-radius: 0 4px 4px 0;
+  position: relative;
+}
+
+.gua-ci-original::before {
+  content: '"';
+  position: absolute;
+  top: 0.3rem;
+  left: 0.6rem;
+  font-size: 1.75rem;
+  color: var(--ink-light);
+  opacity: 0.5;
+  font-family: serif;
+}
+
+.gua-ci-meaning {
+  font-size: var(--text-sm);
+  color: var(--ink-dark);
+  line-height: 1.9;
+  padding: var(--space-sm) var(--space-md);
+  margin-top: var(--space-xs);
+}
+
+/* 象传 - 次突出 */
+.xiang-original {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: clamp(1rem, 4vw, 1.25rem);
+  font-weight: 600;
+  color: var(--ink-dark);
+  text-align: left;
+  padding: var(--space-md);
+  padding-left: 2rem;
+  letter-spacing: 0.1em;
+  background: rgba(176, 168, 154, 0.04);
+  border-left: 2px solid var(--ink-light);
+  border-radius: 0 4px 4px 0;
+  position: relative;
+}
+
+.xiang-original::before {
+  content: '"';
+  position: absolute;
+  top: 0.25rem;
+  left: 0.5rem;
+  font-size: 1.5rem;
+  color: var(--ink-light);
+  opacity: 0.4;
+  font-family: serif;
+}
+
+.xiang-meaning {
+  font-size: var(--text-xs);
+  color: var(--ink-mid);
+  line-height: 1.8;
+  padding: var(--space-sm) var(--space-md);
+  font-style: italic;
+}
+
+/* 付费区域收紧 */
+.paywall-section {
+  margin-top: var(--space-lg);
+  padding: var(--space-md);
+  background: rgba(176, 168, 154, 0.05);
+  border-radius: 6px;
+  position: relative;
+}
+
+.paywall-glass {
+  position: absolute;
+  inset: 0;
+  background: rgba(245, 240, 232, 0.85);
+  backdrop-filter: blur(4px);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.paywall-glass.hidden {
+  display: none;
+}
+
+/* ===== 成卦页收紧 ===== */
+.hexagram-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+}
+
+.hex-card {
+  background: rgba(255, 252, 248, 0.9);
+  border-radius: 6px;
+  padding: var(--space-lg);
+  text-align: center;
+  position: relative;
+  width: 100%;
+  max-width: 300px;
+  box-shadow: 0 2px 12px rgba(139, 115, 85, 0.08);
+}
+
+.hex-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--bronze), transparent);
+  opacity: 0.6;
+}
+
+.hex-bg-symbol {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 6rem;
+  opacity: 0.05;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.hex-main {
+  position: relative;
+  z-index: 1;
+}
+
+.hex-symbol {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: var(--space-xs);
+}
+
+.hex-name {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  color: var(--ink-deep);
+  letter-spacing: 0.2em;
+}
+
+.hex-index {
+  font-size: var(--text-xs);
+  color: var(--ink-mid);
+  letter-spacing: 0.15em;
+  margin-top: var(--space-xs);
+}
+
+.hex-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+  margin-top: var(--space-md);
+}
+
+.page-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: var(--space-lg);
+  width: 100%;
+}
+
+/* ===== 逐爻摇卦页收紧 ===== */
+.page-header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  margin-bottom: var(--space-md);
+  padding: 0;
+}
+
+.page-title {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-xl);
+  color: var(--ink-deep);
+  letter-spacing: 0.15em;
+}
+
+.btn-back {
+  background: none;
+  border: none;
+  font-size: var(--text-lg);
+  color: var(--ink-mid);
+  cursor: pointer;
+  padding: var(--space-xs) var(--space-sm);
+  transition: color 0.2s;
+}
+
+.btn-back:hover {
+  color: var(--ink-deep);
+}
+
+.traditional-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-lg);
+  flex: 1;
+}
+
+.yao-display-area {
+  width: 100%;
+  max-width: 300px;
+}
+
+.yao-slots {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: center;
+}
+
+.yao-slot {
+  width: 100%;
+  max-width: 180px;
+  height: 8px;
+  background: rgba(139, 115, 85, 0.1);
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.traditional-coins {
+  display: flex;
+  gap: var(--space-md);
+  margin: var(--space-md) 0;
+}
+
+.btn-cast {
+  width: 100%;
+  max-width: 280px;
+  padding: var(--space-md) var(--space-xl);
+  background: var(--ink-deep);
+  color: var(--bg-paper);
+  border: none;
+  border-radius: 4px;
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-xl);
+  letter-spacing: 0.3em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 12px rgba(26, 26, 26, 0.2);
+}
+
+.btn-cast:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(26, 26, 26, 0.3);
+}
+
+/* ===== 历史页收紧 ===== */
+.history-content {
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.history-title {
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-xl);
+  color: var(--ink-deep);
+  letter-spacing: 0.2em;
+  text-align: center;
+  margin-bottom: var(--space-lg);
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md);
+  background: rgba(255, 252, 248, 0.8);
+  border-radius: 6px;
+  border: 1px solid rgba(139, 115, 85, 0.15);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  background: rgba(255, 252, 248, 1);
+  border-color: var(--bronze);
+  transform: translateX(4px);
+}
+
+.history-item-symbol {
+  font-size: 2rem;
+  color: var(--ink-light);
+  flex-shrink: 0;
+}
+
+.history-item-info {
+  flex: 1;
+}
+
+.history-item-date {
+  font-size: var(--text-xs);
+  color: var(--ink-mid);
+  letter-spacing: 0.1em;
+}
+
+.history-item-name {
+  font-family: 'Noto Serif SC', serif;
+  font-size: var(--text-base);
+  color: var(--ink-dark);
+  letter-spacing: 0.1em;
+  margin-top: var(--space-xs);
+}
+
+.history-item-arrow {
+  color: var(--ink-light);
+  font-size: var(--text-sm);
+}
+
+.history-empty {
+  text-align: center;
+  padding: var(--space-2xl);
+  color: var(--ink-mid);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+}
+
+/* ===== 分享页收紧 ===== */
+.share-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+  padding: var(--space-md) 0;
+}
+
+.share-preview {
+  width: 100%;
+  max-width: 320px;
+  aspect-ratio: 3/4;
+  background: linear-gradient(160deg, #1a1815 0%, #2a2520 100%);
+  border-radius: 8px;
+  padding: var(--space-lg);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 30px rgba(26, 24, 21, 0.3);
+}
+
+.share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+  align-items: center;
+  margin-top: var(--space-lg);
+  width: 100%;
+}
+
+/* ===== 底部导航收紧 ===== */
+.bottom-nav {
+  height: 52px;
+  background: rgba(245, 240, 232, 0.95);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--ink-light);
+  padding: 0;
+}
+
+.nav-item {
+  padding: var(--space-xs) var(--space-md);
+}
+
+.nav-icon {
+  font-size: 1.1rem;
+}
+
+.nav-label {
+  font-size: 0.7rem;
+}
+
+/* ===== 统一按钮基础样式 ===== */
+.btn {
+  padding: var(--space-sm) var(--space-xl);
+  font-size: var(--text-sm);
+  border-radius: 4px;
+  letter-spacing: 0.15em;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  width: 100%;
+  max-width: 280px;
+  text-align: center;
+}
+
+.btn-primary {
+  background: var(--ink-deep);
+  color: var(--bg-paper);
+  border: none;
+  font-family: 'Ma Shan Zheng', 'Noto Serif SC', serif;
+  font-size: var(--text-base);
+  letter-spacing: 0.2em;
+  box-shadow: 0 3px 10px rgba(26, 26, 26, 0.15);
+}
+
+.btn-primary:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(26, 26, 26, 0.2);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--ink-dark);
+  border: 1px solid var(--ink-light);
+  font-size: var(--text-sm);
+  letter-spacing: 0.15em;
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink-mid);
+  background: rgba(139, 115, 85, 0.05);
+}
+
+/* ===== 确保字体栈优先中文字体 ===== */
+body, html {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', 'KaiTi', serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 英文fallback字体映射 - 确保没有英文显示 */
+*, *::before, *::after {
+  font-family: inherit;
+}
+
+/* 如果任何元素显示英文字符，用中文字体兜底 */
+[lang="zh-CN"], [lang="zh"] {
+  font-family: 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+}
+
+/* Google Fonts加载前的fallback - 确保中文字体优先 */
+@font-face {
+  font-family: 'NotoSerifSC';
+  src: local('Noto Serif SC'), local('Source Han Serif SC'), local('SimSun'), local('KaiTi');
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'MaShanZheng';
+  src: local('Ma Shan Zheng'), local('LXGW WenKai'), local('KaiTi');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* ===== 响应式收紧 ===== */
+@media (max-width: 480px) {
+  :root {
+    --space-lg: 1.25rem;
+    --space-xl: 1.75rem;
+  }
+  
+  section {
+    padding: var(--space-md) !important;
+    padding-bottom: calc(var(--bottom-nav-height) + var(--space-md)) !important;
+  }
+  
+  .home-content {
+    padding-top: var(--space-md);
+  }
+  
+  .btn {
+    max-width: 260px;
+  }
+}
